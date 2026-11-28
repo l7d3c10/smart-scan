@@ -33,6 +33,7 @@ import { AuthProvider }     from './context/AuthContext.jsx';
 import { ApiErrorRedirector } from './components/auth/ApiErrorRedirector.jsx';
 import { ErrorBoundary }      from './components/ErrorBoundary.jsx';
 import { StatusErrorPage }    from './pages/StatusErrorPage.jsx';
+import LandingPage            from './pages/LandingPage.jsx';
 
 export default function App() {
   return (
@@ -49,6 +50,7 @@ function RoutedApp() {
     <ErrorBoundary resetKey={location.pathname}>
       <Routes>
         {/* Public auth routes */}
+        <Route path="/" element={<LandingPage />} />
         <Route path="/dang-nhap" element={<LoginPage />} />
         <Route path="/dang-ky" element={<RegisterPage />} />
 
@@ -59,7 +61,7 @@ function RoutedApp() {
 
         {/* Protected application routes */}
         <Route element={<RequireAuth><Layout /></RequireAuth>}>
-          <Route index element={<DashboardPage />} />
+          <Route path="/tong-quan" element={<DashboardPage />} />
 
           {/* ── Người 1: Quản lý tài liệu (DMS) ── */}
           <Route path="/tai-lieu"                  element={<DocumentListPage />} />
