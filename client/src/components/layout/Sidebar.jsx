@@ -42,8 +42,8 @@ export function Sidebar() {
         </div>
 
         <NavLink
-          to="/"
-          className={`sidebar-nav-item${location.pathname === '/' ? ' active' : ''}`}
+          to="/tong-quan"
+          className={`sidebar-nav-item${location.pathname === '/tong-quan' ? ' active' : ''}`}
         >
           <LayoutDashboard size={16} />
           <span className="sidebar-nav-label">Tổng quan</span>
